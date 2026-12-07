@@ -87,6 +87,19 @@ function packiso()
 
     silent 'Changing rights for iso' chmod -R a+rw "${res_dir}"
 
+    ### Create/update SHA256 hash for generated iso image ======================
+
+    sed -i "/[ /]${iso_name}\$/d" "${res_dir}/SHA256SUMS" 2>/dev/null
+    sha256sum "${res_dir}/${iso_name}" | sed 's/\/.*\///' >> "${res_dir}/SHA256SUMS"
+
+    for iso in $(cut -d ' ' -f 3 "${res_dir}/SHA256SUMS" | sort -u)
+    do
+        if [[ ! -f "${res_dir}/${iso}" ]]
+        then
+            sed -i "/[ /]${iso}\$/d" "${res_dir}/SHA256SUMS" 2>/dev/null
+        fi
+    done
+
     ### Update MD5 hash for all custom iso images ==============================
 
     sed -i "/[ /]${iso_name}\$/d" "${res_dir}/MD5SUMS" 2>/dev/null
