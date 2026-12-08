@@ -909,9 +909,9 @@ function disableservice()
 
 ### Desktop environment detection functions ====================================
 
-function havegraphics()
+function gnomebased()
 {
-    if ispkginstalled 'xserver-xorg' || ispkginstalled 'libwayland-server0'
+    if ispkginstalled 'gnome-shell' || ispkginstalled 'cinnamon'
     then
         return 0
     else
@@ -919,9 +919,9 @@ function havegraphics()
     fi
 }
 
-function gnomebased()
+function havegraphics()
 {
-    if ispkginstalled 'gnome-shell' || ispkginstalled 'cinnamon'
+    if ispkginstalled 'xserver-xorg' || gnomebased
     then
         return 0
     else
