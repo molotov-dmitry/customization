@@ -19,6 +19,9 @@ DISTFILES += \
     custom/tools/home/user.sh \
     custom/tools/media.bundle \
     custom/tools/media/user.sh \
+    custom/tools/ninja.bundle \
+    custom/tools/ninja/install.sh \
+    custom/tools/ninja/user.sh \
     custom/tools/q190-lite/install.sh \
     custom/tools/q190.bundle \
     custom/tools/q190/install.sh \
